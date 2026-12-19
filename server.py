@@ -50,9 +50,9 @@ def _llms_txt(base_url: str) -> str:
         '- AI-Readiness / GEO: /llms.txt and /.well-known/mcp.json discovery checks\n\n'
         '## Pricing\n'
         f'- Free: {FREE_DAILY_LIMIT} live audits/day, shareable reports & live SVG badges\n'
-        '- Launch Pass: $9 one-time for 100 deep audits + API/CI key\n'
-        '- Agency & CI Pack: $29 one-time for 1,000 deep audits\n'
-        '- 24h Launch Hardening Service: $149 one-time (direct fixes + 1,000 credits)\n'
+        '- Launch Pass: $5 one-time for 100 deep audits + API/CI key\n'
+        '- Agency & CI Pack: $15 one-time for 1,000 deep audits\n'
+        '- 24h Launch Hardening Service: $59 one-time (direct fixes + 1,000 credits)\n'
     )
 
 

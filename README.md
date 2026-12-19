@@ -35,9 +35,9 @@ python server.py
 
 ## Pricing (Hosted at https://tialla.org/shipcheck/)
 - **Free**: 10 live audits/day per IP, shareable reports & live SVG badges.
-- **Launch Pass (\$9 one-time)**: 100 deep audits (never expire) + API/CI key.
-- **Agency & CI Pack (\$29 one-time)**: 1,000 deep audits (never expire).
-- **24h Launch Hardening (\$149 one-time)**: Direct audit & ready-to-apply Nginx/Vercel/Next.js hardening patches + 1,000 credits.
+- **Launch Pass (\$5 one-time)**: 100 deep audits (never expire) + API/CI key.
+- **Agency & CI Pack (\$15 one-time)**: 1,000 deep audits (never expire).
+- **24h Launch Hardening (\$59 one-time)**: Direct audit & ready-to-apply Nginx/Vercel/Next.js hardening patches + 1,000 credits.
 
 ## License
 MIT License — see [LICENSE](LICENSE). Built by **TIALLA** as part of the **Ship-Safe Suite** (`MCPScope` + `AgentOS Local` + `ShipCheck`).

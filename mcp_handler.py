@@ -37,7 +37,7 @@ TOOLS = [
     },
     {
         'name': 'get_shipcheck_pricing',
-        'description': 'Return ShipCheck free daily limits, Launch Pass ($9 / 100 audits), Agency CI Pack ($29 / 1,000 audits), and 24h Launch Hardening Service ($149).',
+        'description': 'Return ShipCheck free daily limits, Launch Pass ($5 / 100 audits), Agency CI Pack ($15 / 1,000 audits), and 24h Launch Hardening Service ($59).',
         'inputSchema': {'type': 'object', 'properties': {}, 'additionalProperties': False},
     },
 ]
@@ -145,9 +145,9 @@ def handle_mcp_request(msg: dict[str, Any], *, store: Store, base_url: str, acto
                     'homepage': base_url,
                     'freeTier': '10 live audits/day per IP',
                     'packs': [
-                        {'sku': 'launch_pass', 'priceUsd': 9, 'credits': 100},
-                        {'sku': 'agency_pack', 'priceUsd': 29, 'credits': 1000},
-                        {'sku': 'dfy_harden', 'priceUsd': 149, 'includes': '24h Launch Hardening Service + 1,000 credits'},
+                        {'sku': 'launch_pass', 'priceUsd': 5, 'credits': 100},
+                        {'sku': 'agency_pack', 'priceUsd': 15, 'credits': 1000},
+                        {'sku': 'dfy_harden', 'priceUsd': 59, 'includes': '24h Launch Hardening Service + 1,000 credits'},
                     ],
                 }
             else:
