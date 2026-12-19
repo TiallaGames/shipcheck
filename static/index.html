@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ShipCheck — Pre-Launch Security, Leak, SEO &amp; AI-Readiness Auditor</title>
+<meta name="description" content="Audit any live URL in 2 seconds before you launch: exposed .env/.git leaks, SSL expiry, security headers, broken links, OG social cards, and llms.txt AI-readiness. Web + Remote MCP."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="ShipCheck — Don't Ship a Site With Exposed .env Leaks or Broken OG Cards"/>
+<meta property="og:description" content="25-point live pre-launch auditor for vibe-coders, indie hackers, agencies, and AI agents. Free live scan + Remote MCP."/>
+<meta property="og:url" content="https://tialla.org/shipcheck/"/>
+<meta property="og:image" content="https://tialla.org/shipcheck/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://tialla.org/shipcheck/og.png"/>
+<link rel="icon" type="image/svg+xml" href="./icon.svg"/>
+<style>
+:root{--bg:#070b14;--panel:#0f172a;--panel2:#15213a;--border:#233252;--text:#e2e8f0;--muted:#94a3b8;--accent:#10b981;--accent2:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 18% 0%,rgba(16,185,129,.12),transparent 42%),radial-gradient(circle at 82% 6%,rgba(56,189,248,.11),transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--accent2);text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(35,50,82,.7);flex-wrap:wrap;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:#fff}
+.nav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+.hero{padding:48px 0 28px;text-align:center}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#a7f3d0;font-size:12px;font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(28px,4.8vw,46px);line-height:1.12;margin:0 auto 14px;max-width:820px;color:#fff;letter-spacing:-0.025em}
+.sub{font-size:16.5px;color:var(--muted);max-width:680px;margin:0 auto 24px}
+.scan-bar{display:flex;gap:10px;max-width:720px;margin:0 auto 12px;flex-wrap:wrap}
+.scan-bar input{flex:1;min-width:240px;background:#050914;border:1px solid var(--border);color:#fff;padding:13px 16px;border-radius:10px;font-size:15px}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.btn.primary,button.primary{background:linear-gradient(135deg,#059669,#0284c7);border:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--panel2);border-radius:10px;padding:14px} .kpi .v{font-size:24px;font-weight:800} .kpi .l{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+code,pre{font-family:ui-monospace,Consolas,monospace}
+pre{background:#050914;border:1px solid var(--border);border-radius:10px;padding:14px;overflow:auto;font-size:13px}
+.sev{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.sev-critical{background:rgba(239,68,68,.2);color:#fca5a5} .sev-high{background:rgba(249,115,22,.2);color:#fdba74}
+.sev-medium{background:rgba(245,158,11,.2);color:#fde68a} .sev-low,.sev-info{background:rgba(56,189,248,.16);color:#bae6fd}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+.price-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.price-card.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(16,185,129,.35)}
+.price{font-size:34px;font-weight:800;color:#fff;margin:8px 0 4px}
+.price small{font-size:13px;color:var(--muted);font-weight:500}
+ul.feat{list-style:none;padding:0;margin:14px 0 20px;font-size:13.5px;color:#cbd5e1}
+ul.feat li{padding:4px 0} ul.feat li::before{content:"✓ ";color:var(--accent);font-weight:700}
+.order-box{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:18px;margin:16px 0}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--border);padding:26px 0 38px;margin-top:36px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="./icon.svg" width="28" height="28" alt=""/> ShipCheck</div>
+    <div class="nav-links">
+      <a href="#leaderboard">Recent Audits</a>
+      <a href="#mcp">Remote MCP</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://tialla.org/mcpscope/">MCPScope</a>
+      <a href="https://tialla.org/agentos/">AgentOS Local</a>
+    </div>
+  </nav>
+
+  <div id="orderBanner" class="order-box hidden"></div>
+
+  <section class="hero">
+    <div class="tag">25-Point Pre-Launch Auditor · Leaks · SSL · Headers · SEO · AI-Readiness (GEO)</div>
+    <h1>Don't launch a site with exposed <code>.env</code> leaks or broken OG cards.</h1>
+    <p class="sub">Built for vibe-coders, indie founders, agencies, and AI agents. Paste any live URL for an instant 2-second security, leak, SEO, broken-link, and <code>llms.txt</code> audit with copy-paste fixes.</p>
+    <div class="scan-bar">
+      <input id="urlInput" type="url" placeholder="https://your-app.com" value="https://tialla.org/agentos/"/>
+      <button id="scanBtn" class="primary" onclick="runAudit()">Audit URL Free</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted)">10 free live audits/day · Signature-verified <code>.env</code> / <code>.git</code> leak checks (zero SPA false positives)</div>
+  </section>
+
+  <section id="resultCard" class="card hidden"></section>
+
+  <section id="leaderboard" class="card">
+    <h2 style="margin:0 0 12px;font-size:19px">Recent Public Launch Audits</h2>
+    <div style="overflow:auto">
+      <table>
+        <thead><tr><th>Domain</th><th>Grade</th><th>Security</th><th>SEO &amp; Perf</th><th>AI-Ready (GEO)</th><th>Report</th></tr></thead>
+        <tbody id="lbBody"><tr><td colspan="6" style="color:var(--muted)">Loading recent audits...</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mcp" class="card">
+    <h2 style="margin:0 0 8px;font-size:19px">Let Your Coding Agent Audit Every Deploy Automatically (Remote MCP)</h2>
+    <p style="color:var(--muted);margin-top:0">Connect ShipCheck over Streamable HTTP in Claude Code, Cursor, Windsurf, or Antigravity (zero install, ~620 tokens/turn):</p>
+    <pre>claude mcp add --transport http shipcheck https://tialla.org/shipcheck/mcp</pre>
+  </section>
+
+  <section id="pricing">
+    <h2 style="font-size:26px;color:#fff;margin-bottom:6px">Pay-As-You-Go Credits &amp; 24h Launch Hardening</h2>
+    <p style="color:var(--muted);margin-top:0">No recurring subscription required. Credits never expire and work across Web, API, CI, and Remote MCP.</p>
+    <input id="buyerEmail" type="email" placeholder="Receipt email (optional)" style="background:#050914;border:1px solid var(--border);color:#fff;padding:10px 12px;border-radius:8px;width:100%;max-width:340px;margin-bottom:14px"/>
+    <div class="grid3">
+      <div class="price-card">
+        <div>
+          <h3 style="margin:0;color:#fff">Launch Pass</h3>
+          <div class="price">$9 <small>one-time · 100 audits</small></div>
+          <ul class="feat">
+            <li>100 deep pre-launch URL audits (never expire)</li>
+            <li>Instant Bearer API key for CI &amp; Remote MCP</li>
+            <li>Shareable reports &amp; live SVG badges</li>
+          </ul>
+        </div>
+        <button onclick="checkout('launch_pass')">Buy Launch Pass — $9</button>
+      </div>
+      <div class="price-card featured">
+        <div>
+          <div style="color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:4px">Best for Agencies &amp; CI</div>
+          <h3 style="margin:0;color:#fff">Agency &amp; CI Pack</h3>
+          <div class="price">$29 <small>one-time · 1,000 audits</small></div>
+          <ul class="feat">
+            <li>1,000 deep audits (never expire)</li>
+            <li>Private or public client handoff reports</li>
+            <li>Automated pre-deploy CI &amp; agent workflows</li>
+          </ul>
+        </div>
+        <button class="primary" onclick="checkout('agency_pack')">Buy Agency Pack — $29</button>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3 style="margin:0;color:#fff">24h Launch Hardening</h3>
+          <div class="price">$149 <small>one-time · DFY Service</small></div>
+          <ul class="feat">
+            <li>Direct audit &amp; copy-paste Nginx/Vercel/Next.js patches</li>
+            <li>SSL, headers, leak lock-down, OG cards &amp; <code>llms.txt</code></li>
+            <li>Includes <strong>Agency Pack (1,000 credits)</strong></li>
+          </ul>
+        </div>
+        <button onclick="checkout('dfy_harden')">Book 24h Hardening — $149</button>
+      </div>
+    </div>
+    <p id="checkoutStatus" style="color:var(--muted);font-size:13px"></p>
+  </section>
+
+  <footer>
+    <div>Part of the <strong>TIALLA Ship-Safe Suite</strong> · <a href="https://tialla.org/mcpscope/">MCPScope</a> · <a href="https://tialla.org/agentos/">AgentOS Local</a> · <a href="https://tialla.org/games/latia">LATIA</a></div>
+    <div><a href="./.well-known/mcp.json">.well-known/mcp.json</a> · <a href="./llms.txt">llms.txt</a> · <a href="https://tialla.org/about#contact">Support</a></div>
+  </footer>
+</div>
+
+<script>
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function loadLeaderboard(){
+  try{
+    const r = await (await fetch('./api/v1/leaderboard')).json();
+    const body = document.getElementById('lbBody');
+    if(!r.items?.length){ body.innerHTML='<tr><td colspan="6" style="color:var(--muted)">No public audits yet — run the first one above!</td></tr>'; return; }
+    body.innerHTML = r.items.map(i=>`<tr><td><strong>${esc(i.domain)}</strong></td><td><strong>${esc(i.grade)}</strong> (${i.overall})</td><td>${i.security}</td><td>${i.seoAndPerf}</td><td>${i.aiReadiness}</td><td><a href="./report/${esc(i.reportId)}">View Report →</a></td></tr>`).join('');
+  }catch{}
+}
+async function runAudit(){
+  const url = document.getElementById('urlInput').value.trim();
+  if(!url) return;
+  const btn = document.getElementById('scanBtn');
+  btn.disabled = true; btn.textContent = 'Auditing...';
+  const card = document.getElementById('resultCard');
+  card.classList.remove('hidden');
+  card.innerHTML = '<div style="color:var(--muted)">Running 25 live security, leak, SEO, link &amp; AI-readiness checks...</div>';
+  try{
+    const apiKey = localStorage.getItem('shipcheck_api_key') || '';
+    const res = await fetch('./api/v1/audit', {
+      method:'POST',
+      headers:{'Content-Type':'application/json', ...(apiKey?{'Authorization':'Bearer '+apiKey}:{})},
+      body: JSON.stringify({ url, public: true }),
+    });
+    const d = await res.json();
+    if(!res.ok) throw new Error(d.error || ('HTTP '+res.status));
+    const rep = d.report, s = rep.scores;
+    const rows = (rep.issues||[]).map(i=>`<tr><td><span class="sev sev-${esc(i.severity)}">${esc(i.severity.toUpperCase())}</span></td><td><strong>${esc(i.title)}</strong><div style="font-size:12px;color:var(--muted)">${esc(i.evidence)}</div></td><td><code>${esc(i.fix)}</code></td></tr>`).join('') || '<tr><td colspan="3" style="color:#86efac">Zero issues found!</td></tr>';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div><h2 style="margin:0">${esc(rep.target)}</h2><div style="font-size:13px;color:var(--muted)">HTTP ${rep.httpStatus} · TTFB ${rep.ttfbMs} ms · <a href="${esc(d.reportUrl)}" target="_blank">Permanent Report →</a></div></div>
+        <img src="${esc(d.badgeUrl)}" alt="ShipCheck badge"/>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="v">${esc(s.grade)} (${s.overall})</div><div class="l">Launch Readiness</div></div>
+        <div class="kpi"><div class="v">${s.security}/100</div><div class="l">Security &amp; Leaks</div></div>
+        <div class="kpi"><div class="v">${s.seoAndPerf}/100</div><div class="l">SEO &amp; Perf</div></div>
+        <div class="kpi"><div class="v">${s.aiReadiness}/100</div><div class="l">AI-Readiness (GEO)</div></div>
+      </div>
+      <div style="overflow:auto"><table><thead><tr><th>Severity</th><th>Finding</th><th>Fix</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--muted)">Embed badge: <code>${esc(d.badgeMarkdown)}</code></div>`;
+    loadLeaderboard();
+  }catch(e){
+    card.innerHTML = `<div style="color:#fca5a5"><strong>Audit failed:</strong> ${esc(e.message)}</div>`;
+  }finally{ btn.disabled=false; btn.textContent='Audit URL Free'; }
+}
+async function checkout(sku){
+  const el = document.getElementById('checkoutStatus');
+  el.textContent = 'Creating Stripe Checkout session...';
+  try{
+    const res = await fetch('./api/v1/checkout', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ sku, email: document.getElementById('buyerEmail').value.trim() }) });
+    const d = await res.json();
+    if(!res.ok) throw new Error(d.error || ('HTTP '+res.status));
+    window.location.href = d.url;
+  }catch(e){ el.textContent = 'Checkout notice: '+e.message; }
+}
+async function checkPostCheckout(){
+  const p = new URLSearchParams(window.location.search);
+  const sid = p.get('session_id');
+  if(p.get('checkout')==='success' && sid){
+    const box = document.getElementById('orderBanner');
+    box.classList.remove('hidden');
+    box.textContent = 'Payment confirmed! Generating your ShipCheck API key...';
+    try{
+      const d = await (await fetch('./api/v1/order?session_id='+encodeURIComponent(sid))).json();
+      if(!d.ok) throw new Error(d.error || 'Confirming...');
+      localStorage.setItem('shipcheck_api_key', d.apiKey);
+      box.innerHTML = `<strong>✓ Payment Confirmed (${d.credits} credits)</strong> — Your ShipCheck API key is saved &amp; active:<pre style="user-select:all">${esc(d.apiKey)}</pre>`;
+    }catch(e){ box.textContent = 'Payment received; reload in 3 seconds ('+e.message+').'; }
+  }
+}
+loadLeaderboard();
+checkPostCheckout();
+</script>
+</body>
+</html>

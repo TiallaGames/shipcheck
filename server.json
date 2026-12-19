@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TiallaGames/shipcheck",
+  "title": "ShipCheck — Pre-Launch Website Security, Leak & SEO Auditor",
+  "description": "Audit any live URL for exposed leaks, SSL, security headers, broken links, OG cards & llms.txt.",
+  "repository": {
+    "url": "https://github.com/TiallaGames/shipcheck",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://tialla.org/shipcheck/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tialla.org/shipcheck/mcp"
+    }
+  ]
+}
