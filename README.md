@@ -41,3 +41,13 @@ python server.py
 
 ## License
 MIT License — see [LICENSE](LICENSE). Built by **TIALLA** as part of the **Ship-Safe Suite** (`MCPScope` + `AgentOS Local` + `ShipCheck`).
+
+
+## Related Cloud Tools (Apify Store & SubRadar)
+- **GEO & AI Search Readiness Auditor (Apify PPE Actor)**: https://apify.com/tialla/geo-ai-readiness-auditor
+- **Shopify Store Catalog & Pricing Intel (Apify PPE Actor)**: https://apify.com/tialla/shopify-store-catalog-intel
+- **APAC App Store Charts & Reviews (Apify PPE Actor)**: https://apify.com/tialla/apac-appstore-grossing-intel
+- **PR TIMES Japan Startup & PR Signals (Apify PPE Actor)**: https://apify.com/tialla/prtimes-japan-intel
+- **Steam Game Market Intelligence (Apify PPE Actor)**: https://apify.com/tialla/steam-market-intel
+- **SubRadar (100% Local AI/SaaS Subscription Cleaner for Gmail/Outlook)**: https://tialla.org/subradar/
+
