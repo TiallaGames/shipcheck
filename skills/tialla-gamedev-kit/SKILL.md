@@ -1,6 +1,6 @@
 ---
 name: tialla-gamedev-kit
-description: Instant CORS-enabled procedural WAV SFX, seamless tileable PNG PBR textures, verified CC0 3D models/HDRIs from Poly Haven, live Global Leaderboard REST APIs, and RPG economy curves for Three.js, WebGL, HTML5, Godot, and Unity game creators via org.tialla/gamedev-kit (https://tialla.org/intel/gamedev/mcp).
+description: One-click playable Three.js / WebGL game hosting (returns live shareable URL at tialla.org/intel/play/<slug>), instant CORS WAV SFX, seamless tileable PNG PBR textures, Poly Haven CC0 3D models/HDRIs, live Global Leaderboard REST APIs, and RPG economy curves via org.tialla/gamedev-kit (https://tialla.org/intel/gamedev/mcp).
 ---
 
 # TiallaGameDev (`org.tialla/gamedev-kit`)
@@ -8,6 +8,8 @@ description: Instant CORS-enabled procedural WAV SFX, seamless tileable PNG PBR 
 Official zero-install remote MCP server for AI game creators (GPT-6.3 / Claude / Cursor / Codex building Three.js & indie games) at `https://tialla.org/intel/gamedev/mcp`.
 
 ## Tools
+- `publish_playable_game(title, html_code, description, genre, author)` — **One-click host** any single-file Three.js / WebGL game (up to 512 KiB) to a live, shareable, sandboxed URL on TIALLA Arcade (`https://tialla.org/intel/play/<slug>`).
+- `list_arcade_games(limit)` — Browse recently published playable games on TIALLA Arcade.
 - `generate_seamless_texture(style, size, primary_hex, secondary_hex, seed)` — Instant CORS-enabled tileable PNG URL for `THREE.TextureLoader`.
 - `generate_game_sfx(preset, duration_sec, pitch_hz, seed)` — Instant CORS-enabled WAV SFX URL for Web Audio (`laser`, `explosion`, `coin`, `jump`, `hit`, `powerup`, `click`, `whoosh`, `victory`).
 - `search_cc0_3d_assets(asset_type, query, limit)` — Verified CC0 3D models, PBR textures & HDRIs from Poly Haven.
